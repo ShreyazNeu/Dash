@@ -138,3 +138,8 @@ vOS-*.json
 !/scripts/serve.mjs
 !/scripts/install.ps1
 !/scripts/uninstall.ps1
+
+# Reviewed documentation screenshot
+!/docs/
+/docs/*
+!/docs/dashboard-light.png

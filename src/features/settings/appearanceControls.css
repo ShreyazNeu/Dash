@@ -1,0 +1,134 @@
+.visual-options { display:grid; gap:7px; min-width:0 }
+.visual-options > strong { color:var(--ink); font-size:12px; font-weight:650 }
+.appearance .visual-options { margin-block:15px }
+.visual-option-grid {
+  --option-columns:3; display:grid; grid-template-columns:repeat(var(--option-columns),minmax(0,1fr)); gap:6px;
+}
+.visual-options[data-columns="2"] .visual-option-grid { --option-columns:2 }
+.visual-options[data-columns="4"] .visual-option-grid { --option-columns:4 }
+.visual-option-grid button {
+  position:relative; display:grid; justify-items:stretch; align-content:start; gap:4px; min-width:0;
+  min-height:46px; padding:5px; border:1px solid var(--line); border-radius:10px;
+  background:var(--bg); color:var(--dim); text-align:center; font-size:11px; line-height:1.2;
+}
+.visual-option-grid button:is(:hover,[aria-pressed=true]) { color:var(--ink); background:var(--wash); border-color:var(--accent) }
+.visual-option-grid button[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--accent) }
+.visual-option-grid button:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.visual-option-label { display:block; min-width:0; overflow-wrap:anywhere; padding:2px }
+.visual-option-art {
+  display:grid; place-items:center; width:100%; min-height:23px; overflow:hidden;
+  border-radius:6px; color:var(--accent);
+}
+.visual-option-check {
+  position:absolute; inset-block-start:5px; inset-inline-end:5px; width:15px; height:15px; padding:2px;
+  border-radius:50%; background:var(--accent); color:var(--bg);
+}
+.visual-option-art .visual-tint {
+  display:block; inline-size:22px; block-size:22px; border-radius:50%;
+  background:var(--sample); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 27%,transparent);
+}
+.visual-options[data-kind=accent] .visual-option-art { min-height:25px }
+.visual-option-art .visual-scene,.visual-option-art .surface-demo {
+  inline-size:100%; block-size:28px; border-radius:5px; border:1px solid var(--line);
+}
+.visual-option-art .visual-scene { display:grid; place-items:center; background:var(--raised); color:var(--ink) }
+.surface-demo { display:grid; place-items:center; background:linear-gradient(120deg,var(--accent),var(--raised)) }
+.surface-demo::before {
+  content:""; width:58%; height:68%; border:1px solid color-mix(in srgb,var(--ink) 21%,transparent); border-radius:4px;
+  box-shadow:0 3px 7px #0003; background:var(--panel);
+}
+.surface-demo[data-surface=Frosted]::before { background:color-mix(in srgb,var(--panel) 83%,transparent) }
+.surface-demo[data-surface=Glass]::before { background:color-mix(in srgb,var(--panel) 47%,transparent) }
+/* Keep the two mode previews quiet: current theme tones, distinct canvas and surfaces. */
+.visual-option-art .mode-window {
+  --mode-dark:var(--bg); --mode-light:var(--ink);
+  --mode-canvas:var(--mode-dark); --mode-contrast:var(--mode-light);
+  --mode-line:color-mix(in oklab,var(--mode-contrast) 24%,var(--mode-canvas));
+  display:grid; grid-template-columns:18px minmax(0,.65fr) minmax(0,1.35fr);
+  align-items:center; gap:4px; padding-inline:6px;
+  width:100%; height:38px; border:1px solid var(--mode-line); border-radius:6px;
+  background:var(--mode-canvas); color:var(--mode-contrast);
+}
+.shell.light .mode-window { --mode-dark:var(--ink); --mode-light:var(--panel) }
+.visual-option-art .mode-window[data-mode=light] {
+  --mode-canvas:var(--mode-light); --mode-contrast:var(--mode-dark);
+}
+.mode-window i {
+  position:relative; display:block; height:23px; min-width:0;
+  border:1px solid var(--mode-line); border-radius:3px;
+  background:color-mix(in oklab,var(--mode-contrast) 12%,var(--mode-canvas));
+}
+.mode-window i:last-child { background:color-mix(in oklab,var(--mode-contrast) 18%,var(--mode-canvas)) }
+.mode-window i::before {
+  content:""; position:absolute; inset:4px 3px auto; width:44%; height:2px; border-radius:2px;
+  background:color-mix(in oklab,var(--mode-contrast) 44%,var(--mode-canvas));
+  box-shadow:0 5px 0 -0.25px var(--mode-line);
+}
+.studio .studio-sections button { display:grid; place-items:center; align-content:center; gap:4px; font-size:11px; min-height:42px }
+.studio-finish-preview {
+  isolation:isolate; position:relative; display:grid; gap:6px; min-height:72px; padding:10px;
+  overflow:hidden; border:1px solid var(--line); border-radius:min(15px,var(--f-radius));
+  background:var(--bg); color:var(--f-ink);
+}
+.studio-finish-preview::before,.studio-finish-preview .finish-preview-photo {
+  content:""; position:absolute; inset:0; z-index:-1; background:var(--finish);
+}
+.studio-finish-preview .finish-preview-photo { z-index:-2; background: center / cover no-repeat }
+.studio-finish-preview > span { font-size:12px; font-weight:700; overflow-wrap:anywhere }
+.studio-finish-preview > small { color:var(--f-ink); font-size:10px }
+.finish-preview-bars { display:flex; align-items:end; gap:4px; height:19px; color:var(--f-accent) }
+.finish-preview-bars i { width:12%; min-width:9px; height:50%; border-radius:3px; background:currentColor }
+.finish-preview-bars i:nth-child(2) { height:94%; opacity:.72 }
+.finish-preview-bars i:nth-child(3) { height:69%; opacity:.5 }
+@media(forced-colors:active) {
+  .visual-option-grid button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-2px }
+  .visual-option-check { color:Highlight }
+}
+
+.visual-settings .visual-options {
+  align-content:start; gap:8px; min-width:0; padding:10px;
+  border:1px solid var(--settings-border,var(--line)); border-radius:11px; background:var(--settings-surface,var(--panel));
+}
+.visual-settings .visual-option-grid { grid-auto-rows:1fr; gap:7px }
+.visual-settings .visual-option-grid button {
+  min-height:53px; padding:6px; border-color:var(--settings-border,var(--line));
+  background:var(--settings-option,var(--bg)); align-content:center;
+}
+.visual-settings .visual-option-grid button:is(:hover,[aria-pressed=true]) { border-color:var(--accent); background:var(--wash) }
+.visual-settings .visual-option-grid button[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--settings-active,var(--accent)) }
+.visual-settings .visual-option-label { min-height:16px; line-height:1.2 }
+
+/* Give artwork captions their own local type style; leave the workspace body font alone. */
+:is(.appearance,.appearance-detail,.studio) {
+  --appearance-label-font:"Bahnschrift","Segoe UI",system-ui,sans-serif;
+}
+:is(.appearance,.appearance-detail,.studio) .visual-option-label,
+.appearance .looks button,
+.studio .samples button,
+.studio .colors label {
+  font-family:var(--appearance-label-font);
+  font-size:var(--text-support);
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+.appearance > small,
+.studio .studio-panel-content > small {
+  font-family:var(--appearance-label-font);
+  font-size:var(--text-support);
+  font-weight:450;
+  line-height:1.45;
+  color:var(--dim);
+}
+/* Style the native file text and its button, not the wallpaper label above it. */
+:is(.appearance .photo,.studio) input[type=file] {
+  font:500 var(--text-support)/1.4 var(--appearance-label-font);
+  color:var(--dim);
+  max-inline-size:100%;
+}
+:is(.appearance .photo,.studio) input[type=file]::file-selector-button {
+  font:600 var(--text-support)/1.4 var(--appearance-label-font);
+  color:var(--ink); background:var(--wash); border:1px solid var(--line);
+  border-radius:7px; padding:5px 8px; margin-inline-end:7px; cursor:pointer;
+}

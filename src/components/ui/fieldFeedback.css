@@ -1,0 +1,14 @@
+.field-feedback { margin:0; min-inline-size:0 }
+.field-feedback[data-visible=true] {
+  --feedback-tone:var(--danger);
+  display:flex; align-items:flex-start; gap:7px;
+  padding:7px 9px; color:var(--ink); font-size:12px; line-height:1.4;
+  background:color-mix(in srgb,var(--feedback-tone) 9%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--feedback-tone) 48%,var(--line,transparent)); border-radius:8px;
+}
+.field-feedback[data-tone=info] { --feedback-tone:var(--accent) }
+.field-feedback[data-visible=true] > svg { flex:none; margin-block-start:1px; color:var(--feedback-tone) }
+.field-feedback > span { min-inline-size:0; overflow-wrap:anywhere }
+@media(forced-colors:active) {
+  .field-feedback[data-visible=true] { border-color:CanvasText }
+}

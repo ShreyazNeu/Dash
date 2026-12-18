@@ -1,0 +1,12 @@
+{
+  "identifier": "dashboard-storage",
+  "description": "Grant only the two native storage commands to the local dashboard window.",
+  "windows": [
+    "main"
+  ],
+  "local": true,
+  "permissions": [
+    "allow-load-dashboard",
+    "allow-save-dashboard"
+  ]
+}

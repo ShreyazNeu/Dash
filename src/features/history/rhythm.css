@@ -1,0 +1,40 @@
+.history-rhythm-heading {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px 8px; min-width:0;
+}
+.history-rhythm .history-compare-toggle {
+  display:inline-flex; align-items:center; gap:5px; min-height:32px; max-width:100%; padding:4px 7px;
+  border:1px solid var(--line); border-radius:7px; background:var(--panel); color:var(--ink);
+  font-size:var(--text-meta); font-weight:600; line-height:1.25;
+}
+.history-rhythm .history-compare-toggle:is(:hover,[aria-pressed=true]) {
+  border-color:var(--accent); background:var(--wash);
+}
+.history-compare-toggle svg { flex:none; color:var(--accent) }
+.history-rhythm-totals { display:flex; flex-wrap:wrap; gap:4px 11px; margin:0; color:var(--dim); font-size:var(--text-meta) }
+.history-rhythm-totals > div,.history-rhythm-totals dt { display:inline-flex; gap:4px; align-items:center }
+.history-rhythm-totals dd { margin:0; color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums }
+.history-rhythm-totals i { width:9px; height:9px; background:var(--accent); border-radius:2px }
+.history-rhythm-totals [data-series=previous] i {
+  border:1px dashed var(--dim); background:var(--panel);
+}
+.history-compare-pair { display:flex; align-items:end; justify-content:center; gap:2px; width:100%; min-width:0 }
+.history-compare-pair b { flex:1; min-width:0; text-align:center }
+.history-compare-pair b[data-series=previous] { color:var(--dim); font-weight:600 }
+.history-rhythm .history-track[data-series=previous] { background:var(--panel); border-radius:4px; }
+.history-rhythm .history-track[data-series=previous] i {
+  block-size:var(--comparison-fill); border:1px dashed var(--dim); border-radius:4px 4px 1px 1px;
+  background:color-mix(in srgb,var(--accent) 11%,transparent); transform:none;
+}
+.history-rhythm .history-track[data-series=previous] i[data-empty=true] {
+  visibility:hidden;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .shell:not([data-intensity=Off]) .history-rhythm .history-track[data-series=previous] i {
+    transition:block-size .28s cubic-bezier(.3,.65,.3,1);
+  }
+}
+@media(forced-colors:active) {
+  .history-rhythm .history-track[data-series=previous] i {
+    forced-color-adjust:none; border-color:CanvasText; background:Canvas;
+  }
+}

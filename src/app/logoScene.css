@@ -1,0 +1,15 @@
+.logo-scene { width:100%; height:100%; position:relative; user-select:none; isolation:isolate; overflow:clip }
+.logo-scene > * { pointer-events:none }
+.logo-still-layer,.logo-canvas-layer { position:absolute; inset:0; display:grid; place-items:center }
+.logo-still-layer svg,.logo-canvas-layer canvas { display:block; inline-size:100%; block-size:100% }
+.logo-scene[data-ready=false] .logo-canvas-layer { opacity:0 }
+.logo-scene[role=slider] { cursor:grab; touch-action:pan-y; border-radius:14px }
+.logo-scene[role=slider]:active { cursor:grabbing }
+.logo-scene:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+
+@media (prefers-reduced-motion:no-preference) {
+  .shell:not([data-intensity=Off]) .logo-scene[data-ready=true] .logo-canvas-layer {
+    animation:logo-frame-ready .16s ease-out;
+  }
+}
+@keyframes logo-frame-ready { from { opacity:.82 } to { opacity:1 } }

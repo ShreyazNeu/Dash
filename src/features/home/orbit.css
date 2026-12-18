@@ -1,0 +1,5 @@
+.planet .orbit-still,.planet .orbit-canvas { position:absolute; inset:0; pointer-events:none }
+.planet .orbit-still { min-width:0; min-height:0 }
+.planet .orbit-canvas canvas { display:block; inline-size:100%; block-size:100% }
+.planet[data-ready=false] .orbit-canvas { opacity:0 }
+.planet:not([role=slider]) { cursor:default }

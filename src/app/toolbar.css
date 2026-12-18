@@ -1,0 +1,108 @@
+/* A working row, not another card: related controls share a quiet rail. */
+.toolbar.workspace-actions {
+  --action-height:42px;
+  --action-radius:var(--round);
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.workspace-context { display:flex; align-items:center; flex:1 1 272px; min-inline-size:160px; gap:6px }
+.workspace-context:has(.task-choice) { min-inline-size:266px }
+.workspace-quick-add { flex:none }
+.workspace-actions .workspace-context > .control,
+.workspace-actions > .control,
+.workspace-actions .workspace-quick-add > .launch {
+  display:inline-flex; align-items:center; gap:7px; min-inline-size:var(--action-height);
+  min-block-size:var(--action-height); border-radius:var(--action-radius);
+  line-height:1.15; font-size:var(--text-control); font-weight:600;
+}
+.workspace-actions button > svg { flex:none }
+.workspace-actions .workspace-quick-add > .launch {
+  justify-content:center; gap:6px; white-space:nowrap;
+  padding-inline:12px; border:1px solid transparent; color:var(--bg); background:var(--accent);
+  font-weight:700;
+}
+.workspace-actions .workspace-quick-add > .launch:hover { background:color-mix(in oklab,var(--accent) 87%,var(--ink)) }
+.workspace-actions .workspace-context > button[aria-controls=workspace-sidebar] { padding-inline:0; justify-content:center }
+.workspace-actions .workspace-context > .search {
+  flex:1 1 144px; min-inline-size:112px; max-inline-size:224px; padding-inline:10px; color:var(--dim);
+}
+.workspace-actions .workspace-context > .task-choice { flex:0 1 148px; min-inline-size:100px }
+.workspace-actions .workspace-context > .task-choice select {
+  block-size:var(--action-height); min-block-size:var(--action-height); border-radius:var(--action-radius);
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+.workspace-actions .workspace-context > .task-choice option { white-space:normal }
+.workspace-actions > .customization-trigger {
+  justify-self:end; margin-inline-start:auto; padding-inline:10px; white-space:nowrap;
+}
+.customization-chevron { transition:rotate .18s ease }
+.customization-trigger:has(+ .customization-menu:popover-open) .customization-chevron { rotate:180deg }
+.customization-menu {
+  position:fixed; inset:72px 12px auto auto; margin:0;
+  box-sizing:border-box; inline-size:min(230px,calc(100vw - 24px));
+  max-block-size:calc(100dvh - 90px); overflow:auto; padding:6px;
+  color:var(--ink); background:var(--panel); border:1px solid var(--line);
+  border-radius:var(--action-radius); box-shadow:0 16px 48px #0005;
+}
+@supports (position-area:bottom span-left) {
+  .customization-menu {
+    inset:auto; position-area:bottom span-left; position-try-fallbacks:flip-block;
+    margin-block:6px;
+  }
+}
+.customization-menu:popover-open { display:grid; gap:4px }
+.customization-menu > .customization-item,
+.customization-menu > select {
+  display:flex; gap:9px; align-items:center; justify-content:flex-start;
+  inline-size:100%; min-block-size:42px; padding-inline:10px;
+  text-align:start; border-radius:calc(var(--action-radius) - 3px);
+}
+.customization-menu > .customization-item { background:transparent; border-color:transparent }
+.customization-menu > .customization-item:hover { translate:none; background:var(--raised); border-color:var(--line) }
+.customization-menu :is(.customization-item,select):focus-visible { outline-offset:-2px }
+@media (prefers-reduced-motion:no-preference) {
+  .shell:not([data-intensity=Off]) .customization-menu:popover-open {
+    animation:customization-enter .16s cubic-bezier(.2,.75,.25,1);
+  }
+}
+@keyframes customization-enter {
+  from { opacity:0; transform:translateY(-4px) }
+  to { opacity:1; transform:none }
+}
+.shell[data-intensity=Off] .customization-chevron { transition:none }
+.workspace-actions :is(.control,.launch,select):focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+
+@media (max-width:1060px) {
+  .workspace-actions .search kbd { display:none }
+}
+@media (max-width:860px) {
+  .workspace-context { flex-basis:212px }
+  .workspace-actions .workspace-context > .search { max-inline-size:156px }
+}
+@media (max-width:680px) {
+  .toolbar.workspace-actions { display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:6px }
+  .workspace-actions .workspace-context { min-inline-size:0 }
+  .workspace-actions .workspace-context > .search {
+    flex:none; min-inline-size:var(--action-height); inline-size:var(--action-height); padding-inline:0; justify-content:center;
+  }
+  .workspace-actions .workspace-context > .task-choice { flex:1 1 auto; min-inline-size:0 }
+  .workspace-actions .workspace-context > .task-choice select { padding-inline-start:10px }
+  .workspace-actions .workspace-context > .task-choice .task-choice-icon { display:none }
+  .workspace-actions > .customization-trigger { grid-column:1 / -1 }
+  .workspace-actions .workspace-context > .search .workspace-action-label {
+    position:absolute; inline-size:1px; block-size:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+  .workspace-actions .workspace-quick-add > .launch { padding-inline:8px }
+}
+@media (max-width:368px) {
+  .toolbar.workspace-actions { grid-template-columns:1fr }
+  .workspace-quick-add { justify-self:start }
+}
+@media (prefers-reduced-motion:reduce) {
+  .workspace-actions .control:hover { translate:none }
+  .customization-chevron { transition:none }
+}
+@media (forced-colors:active) {
+  .workspace-actions .workspace-quick-add > .launch { background:Highlight; color:HighlightText; border-color:Highlight }
+  .customization-menu { border-color:ButtonText }
+  .workspace-actions :is(.control,.launch,select):focus-visible { outline-color:Highlight }
+}

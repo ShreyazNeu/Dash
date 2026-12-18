@@ -1,0 +1,34 @@
+.settings.visual-settings > .settings-search {
+  margin-inline-start:0; margin-block-end:var(--settings-space); max-inline-size:34rem; min-width:0;
+}
+.settings-search > form { min-inline-size:0; grid-template-columns:minmax(0,1fr) }
+.settings-search-field {
+  display:flex; align-items:center; gap:8px; min-height:40px; padding-inline:11px;
+  border:1px solid var(--settings-border); border-radius:11px; background:var(--settings-surface); color:var(--dim);
+}
+.settings-search-field:focus-within { border-color:var(--accent) }
+.settings-search-field:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:2px }
+.settings.visual-settings .settings-search-field input:focus-visible { outline:none }
+.settings-search-field svg { flex:none }
+.settings-search-field input {
+  flex:1; inline-size:0; min-width:0; min-height:38px; border:0; padding:0; background:transparent; color:var(--ink); font-size:var(--text-control);
+}
+.settings-search-field input::placeholder { color:var(--dim) }
+.settings-search-field input::-webkit-search-cancel-button { display:none }
+.settings-search-field button { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:7px }
+.settings-search-field button:hover { color:var(--ink); background:var(--raised) }
+.settings-search-results {
+  margin-block-start:7px; max-block-size:min(19rem,44vh); overflow:auto; padding:8px;
+  border:1px solid var(--settings-border); border-radius:11px; background:var(--panel);
+}
+.settings-search-results[hidden] { display:none }
+.settings-search-results > p { padding:4px 7px; color:var(--dim); font-size:var(--text-meta) }
+.settings-search-group + .settings-search-group { margin-top:6px; padding-top:6px; border-top:1px solid var(--settings-border) }
+.settings-search-group h3 { padding:4px 7px; color:var(--dim); font-size:var(--text-meta); font-weight:650 }
+.settings-search-group button {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:34px;
+  width:100%; text-align:start; padding:5px 7px; border-radius:7px; color:var(--ink); font-size:var(--text-control);
+}
+.settings-search-group button:hover { background:var(--raised) }
+.settings-search-group button svg { flex:none; color:var(--dim) }
+:where(.visual-settings,.backup-folder) [tabindex="-1"]:focus-visible { outline:2px solid var(--accent); outline-offset:3px }

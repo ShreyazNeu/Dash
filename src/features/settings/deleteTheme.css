@@ -1,0 +1,13 @@
+.studio .delete-theme { position:relative; user-select:none }
+.delete-theme[data-holding=true]::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:currentColor; opacity:.24; transform-origin:left;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .delete-theme[data-holding=true]::after {
+    animation:theme-hold linear both;
+    animation-duration:inherit;
+  }
+  @keyframes theme-hold { from { transform:scaleX(0) } }
+}
+.delete-theme svg,.delete-theme::after { pointer-events:none }

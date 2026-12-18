@@ -1,0 +1,117 @@
+/* Theme identity is independent of Appearance colors. Mode-aware inks stay readable. */
+.shell[data-preset=paper] {
+  --preset-hour:#354960; --preset-minute:#155e91; --preset-second:#8b5436;
+  --preset-orbit:#8fc7eb; --preset-logo-back:#233749;
+  --preset-heading:Georgia, 'Times New Roman', serif;
+}
+.shell:not(.light)[data-preset=paper] {
+  --preset-hour:#e3eef6; --preset-minute:#88cfff; --preset-second:#efb990;
+}
+.shell.light[data-preset=paper][data-look=Porcelain] {
+  --bg:#f0ede5; --panel:#fffcf6; --raised:#ebe4d7; --ink:#263141; --dim:#515e70; --line:#77726855;
+}
+.shell[data-preset=slate] {
+  --preset-hour:#e2effc; --preset-minute:#5ae4ee; --preset-second:#c6a7ff;
+  --preset-orbit:#5ae4ee; --preset-logo-back:#201a40;
+  --preset-heading:Bahnschrift, 'Segoe UI Variable Display', sans-serif;
+}
+.shell.light[data-preset=slate] {
+  --preset-hour:#263953; --preset-minute:#076574; --preset-second:#6639a3;
+}
+.shell:not(.light)[data-preset=slate][data-look=Graphite] {
+  --bg:#100f1e; --panel:#1f2037; --raised:#2d2d48; --ink:#f0efff; --dim:#c3c7e4; --line:#aba6f451;
+}
+.shell[data-preset=dusk] {
+  --preset-hour:#ffe5ec; --preset-minute:#ffc075; --preset-second:#ee9cbd;
+  --preset-orbit:#ffc075; --preset-logo-back:#421e37;
+  --preset-heading:'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+}
+.shell.light[data-preset=dusk] {
+  --preset-hour:#59314a; --preset-minute:#8b4d06; --preset-second:#9b3667;
+}
+.shell:not(.light)[data-preset=dusk][data-look=Dusk] {
+  --bg:#21111d; --panel:#3b2136; --raised:#512e45; --ink:#fff0e9; --dim:#ecd1dc; --line:#eea8c050;
+}
+
+/* Tints stay out of the type itself; the pattern is paint, never a content overlay. */
+[data-texture=Fibers] {
+  --material-tint:#8c6c46;
+  --material-pattern:repeating-linear-gradient(178deg,transparent 0 4px,color-mix(in srgb,var(--material-tint) 7%,transparent) 4px 5px,transparent 5px 8px),
+    linear-gradient(135deg,#d5b07b15,transparent 45%);
+  --material-edge:inset 0 2px color-mix(in srgb,var(--material-tint) 38%,transparent),0 4px 10px #29201412;
+}
+[data-texture=Circuit] {
+  --material-tint:#5ae4ee;
+  --material-pattern:linear-gradient(90deg,#6fbcff0f 1px,transparent 1px) right top/17px 17px,
+    linear-gradient(#6fbcff0f 1px,transparent 1px) right top/17px 17px,linear-gradient(145deg,#8662ff29,transparent 58%);
+  --material-edge:inset 3px 0 color-mix(in srgb,var(--material-tint) 62%,transparent),inset 0 -1px #a98cff64;
+}
+[data-texture=Satin] {
+  --material-tint:#ef9d70;
+  --material-pattern:radial-gradient(ellipse 90% 68% at 100% 0%,#ffad7940,transparent 72%),
+    radial-gradient(ellipse 80% 88% at 1% 100%,#b875ad33,transparent 75%),
+    repeating-linear-gradient(128deg,transparent 0 6px,#ffb1b20a 6px 7px,transparent 7px 12px);
+  --material-edge:inset 0 1px #ffbb9480,inset 0 -2px #a75f9750,0 9px 22px #160a1a45;
+}
+.shell[data-texture] main :is([data-slot=card]:not(dialog *,[data-custom=yes] *),.preset-theme-panel) {
+  border-color:var(--line);
+  box-shadow:var(--material-edge);
+}
+.shell[data-texture] main :is([data-slot=card]:not(dialog *,[data-custom=yes] *),.preset-theme-panel),
+.shell[data-texture] .side-panel {
+  background:var(--material-pattern),color-mix(in srgb,var(--panel) max(86%,var(--glass)),transparent);
+}
+.shell[data-preset] main :is(h1,h2) { font-family:var(--preset-heading); }
+.shell[data-preset=paper] main h1 { letter-spacing:-.025em }
+.shell[data-preset=slate] main :is(h1,h2) { letter-spacing:.028em }
+.shell[data-preset=dusk] main h1 { letter-spacing:-.035em }
+.shell[data-texture] .side-panel nav button[aria-current] { box-shadow:inset 2px 0 var(--preset-minute) }
+.shell[data-texture=Circuit] :is(.add,.control,.segment-option,.cal-day,.task-row-check) { border-radius:min(var(--round),7px) }
+.shell[data-texture=Satin] :is(.add,.control) { background-image:linear-gradient(145deg,#ffffff13,transparent 65%) }
+/* Porcelain's dark Focus feature remains dark even on the light Paper canvas. */
+.shell[data-preset=paper][data-look=Porcelain] .focus-panel {
+  --panel:#27364a; --ink:#f5f6f8; --dim:#e4e8ef; --accent:#a9d7fa;
+}
+.appearance-theme-source {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 8px; margin-block:12px;
+  padding:9px 12px; border-inline-start:2px solid var(--accent); background:var(--wash); color:var(--dim);
+}
+.appearance-theme-source strong { color:var(--ink) }
+.appearance-theme-source span { font-size:var(--text-support,12px) }
+.preset-preview[data-texture] :is(.preset-preview__card,.preset-preview__summary i) {
+  background-image:var(--material-pattern);
+  box-shadow:var(--material-edge);
+}
+@media (forced-colors:active) {
+  .shell[data-texture] main :is([data-slot=card],.preset-theme-panel),
+  .shell[data-texture] .side-panel,.preset-preview[data-texture] :is(.preset-preview__card,.preset-preview__summary i) {
+    background:Canvas; border-color:CanvasText; box-shadow:none;
+  }
+  .shell[data-preset] { --preset-hour:CanvasText; --preset-minute:CanvasText; --preset-second:Highlight }
+}
+
+/* A small coordinated palette gives action, planning, and reflection different colors. */
+.shell[data-preset=paper] {
+  --theme-focus:#7cacc7; --theme-plan:#527867; --theme-progress:#a16d4d; --theme-review:#78758d;
+}
+.shell[data-preset=slate] {
+  --theme-focus:#a88bff; --theme-plan:#53dbe6; --theme-progress:#e3a1ee; --theme-review:#81dec0;
+}
+.shell[data-preset=dusk] {
+  --theme-focus:#ee88a9; --theme-plan:#ffbe72; --theme-progress:#caa6eb; --theme-review:#df9779;
+}
+.shell[data-preset] :is(.focus-panel,.tasks,.task-space [data-slot=card]) { --section-hue:var(--theme-focus) }
+.shell[data-preset] :is(.day-strip-card,.goal,.deadlines,.cal-main,.cal-agenda,.cal-inbox) { --section-hue:var(--theme-plan) }
+.shell[data-preset] :is(.progress,.breakdown) { --section-hue:var(--theme-progress) }
+.shell[data-preset] :is(.history-map,.history-report) { --section-hue:var(--theme-review) }
+.shell[data-texture] main :is([data-slot=card]:not(dialog *,[data-custom=yes] *),.preset-theme-panel) {
+  --section-wash:color-mix(in srgb,var(--section-hue,transparent) 13%,transparent);
+  background:radial-gradient(ellipse 90% 95% at 3% 0%,var(--section-wash),transparent 74%),
+    var(--material-pattern),color-mix(in srgb,var(--panel) max(86%,var(--glass)),transparent);
+}
+.shell[data-texture] main :is(.day-strip-card,.focus-panel,.tasks,.goal,.deadlines,.progress,.breakdown,.history-map,.history-report,.cal-main,.cal-agenda,.cal-inbox):not(dialog *,[data-custom=yes] *) {
+  border-color:color-mix(in srgb,var(--section-hue,var(--accent)) 42%,var(--line));
+}
+@media (forced-colors:active) {
+  .shell[data-texture] main :is([data-slot=card],.preset-theme-panel):not(dialog *,[data-custom=yes] *) { background:Canvas; border-color:CanvasText }
+}

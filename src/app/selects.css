@@ -1,0 +1,94 @@
+/* Keep the native select's form, keyboard and assistive-technology behavior.
+   TaskChoice and Theme Studio already have richer contextual treatments. */
+.shell select:where(:not([multiple],[size],.task-choice select,.studio select)) {
+  min-inline-size:0;
+  max-inline-size:100%;
+  min-block-size:34px;
+  border-color:color-mix(in srgb,var(--dim) 33%,transparent);
+  color:var(--ink);
+  text-overflow:ellipsis;
+  appearance:auto;
+}
+.shell .tile select:where(:not(dialog select,.task-choice select,.studio select)) { min-block-size:30px }
+.shell select:where(:not([multiple],[size],.task-choice select,.studio select)):not(:disabled):hover {
+  border-color:color-mix(in srgb,var(--accent) 58%,var(--line));
+}
+.shell select:where(:not([multiple],[size],.task-choice select,.studio select)):focus-visible {
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+.shell select:where(:not([multiple],[size],.task-choice select,.studio select)):disabled {
+  cursor:not-allowed; opacity:.6;
+}
+.shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option {
+  color:var(--ink); background:var(--panel);
+}
+
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)),
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select))::picker(select) {
+    appearance:base-select;
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) {
+    display:flex; align-items:center; justify-content:space-between; gap:8px; white-space:nowrap; overflow:hidden;
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)):open {
+    border-color:var(--accent);
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select))::picker-icon {
+    flex:none; margin-inline-start:auto; color:var(--dim);
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)):open::picker-icon { color:var(--accent) }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select))::picker(select) {
+    min-inline-size:anchor-size(width);
+    max-inline-size:min(390px,calc(100vw - 24px));
+    max-block-size:min(310px,50dvh);
+    margin-block:4px; padding:5px; overflow:auto; overscroll-behavior:contain;
+    color:var(--ink); background:var(--panel);
+    border:1px solid color-mix(in srgb,var(--dim) 34%,transparent);
+    border-radius:11px;
+    box-shadow:0 14px 32px #0004,inset 0 1px color-mix(in srgb,var(--ink) 5%,transparent);
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option {
+    display:flex; align-items:center; min-inline-size:0; min-block-size:34px; gap:9px;
+    padding:6px 8px; border:1px solid transparent; border-radius:6px;
+    background:transparent; white-space:normal; overflow-wrap:anywhere; cursor:pointer;
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option::checkmark {
+    order:2; flex:none; margin-inline-start:auto; color:var(--accent);
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option:checked {
+    border-color:color-mix(in srgb,var(--accent) 29%,transparent);
+    background:var(--wash); color:var(--ink); font-weight:650;
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option:is(:hover,:focus-visible) {
+    background:var(--raised); color:var(--ink);
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option:disabled {
+    color:var(--dim); cursor:not-allowed;
+  }
+}
+
+@media (forced-colors:active) {
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) {
+    appearance:auto; display:inline-block; border-color:ButtonText; color:FieldText; background:Field; opacity:1;
+  }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select))::picker(select) { appearance:auto }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)) option { color:FieldText; background:Field }
+  .shell select:where(:not([multiple],[size],.task-choice select,.studio select)):focus-visible { outline-color:Highlight }
+}
+
+
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .shell:not([data-intensity=Off]) select:not([multiple],[size]) {
+      transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+    }
+    .shell:not([data-intensity=Off]) select:not([multiple],[size]):open::picker(select) {
+      animation:picker-enter .14s cubic-bezier(.2,.75,.25,1);
+    }
+  }
+}
+@keyframes picker-enter {
+  from { opacity:.86; transform:translateY(-3px) }
+  to { opacity:1; transform:none }
+}

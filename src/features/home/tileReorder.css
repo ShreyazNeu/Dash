@@ -1,0 +1,11 @@
+.home-board { position:relative }
+.home-board .grip { touch-action:none }
+.home-board.dragging { user-select:none; cursor:grabbing }
+.home-board.dragging > .tile[data-moving] {
+  z-index:6;
+  pointer-events:none;
+  border-radius:var(--f-radius,var(--round));
+  outline:2px solid var(--accent);
+  box-shadow:0 9px 24px color-mix(in srgb,var(--bg) 42%,transparent);
+}
+.tile-order-feedback { grid-column:1 / -1; color:var(--danger); font-size:var(--text-support) }

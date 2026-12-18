@@ -1,0 +1,166 @@
+
+.task-choice { display:grid; min-width:0; gap:4px; flex:1 1 112px }
+.task-choice[data-area=true] { flex:0 1 178px; min-width:min(148px,100%) }
+.task-choice-caption { color:var(--dim); font-size:var(--text-meta); font-weight:630; margin-inline-start:2px }
+.task-choice-field { position:relative; min-width:0; --choice-tone:var(--accent) }
+.task-choice-icon {
+  position:absolute; inset-inline-start:10px; inset-block-start:50%; translate:0 -50%; z-index:1;
+  pointer-events:none; color:var(--choice-tone);
+}
+.task-choice-field[data-tone=blue],.task-choice-field option[data-tone=blue] { --choice-tone:light-dark(#285ca2,#9bc8ff) }
+.task-choice-field[data-tone=gold],.task-choice-field option[data-tone=gold] { --choice-tone:light-dark(#835817,#f7ce86) }
+.task-choice-field[data-tone=rose],.task-choice-field option[data-tone=rose] { --choice-tone:light-dark(#9c3e66,#f5a8cc) }
+.shell .task-choice-field select {
+  display:block; width:100%; max-width:100%; min-width:0; min-height:36px; padding:6px 10px 6px 34px;
+  color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  font:inherit; font-size:var(--text-support); font-weight:620; text-overflow:ellipsis;
+}
+.shell .task-choice-field select:hover { border-color:var(--accent); background:var(--raised) }
+.shell .task-choice-field select:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.shell .task-choice[data-area=true] select { min-height:40px; font-size:var(--text-control) }
+.tasks .task-filter-panel {
+  display:flex; align-items:end; gap:10px; flex-wrap:wrap; padding:10px;
+  margin-block:10px 13px; border:1px solid var(--line); border-radius:12px; background:var(--bg);
+}
+.task-filter-panel .task-filter-reset {
+  display:inline-flex; align-items:center; min-height:36px; gap:5px; padding-inline:9px;
+  border-radius:8px; color:var(--dim); font-size:var(--text-support);
+}
+.task-filter-panel .task-filter-reset:hover { color:var(--accent); background:var(--wash) }
+.task-filter-count {
+  display:grid; place-items:center; min-width:17px; height:17px; padding-inline:3px;
+  border-radius:10px; color:var(--ink); background:var(--raised); font-size:var(--text-dense); font-variant-numeric:tabular-nums;
+}
+@supports (appearance:base-select) {
+  .shell .task-choice-field select,.task-choice-field select::picker(select) { appearance:base-select }
+  .shell .task-choice-field select {
+    display:flex; align-items:center; justify-content:space-between; column-gap:8px; overflow:hidden;
+  }
+  .task-choice-field select::picker-icon { margin-inline-start:auto; color:var(--dim) }
+  .task-choice-field select::picker(select) {
+    min-inline-size:anchor-size(width); max-inline-size:min(300px,calc(100vw - 24px)); max-block-size:min(280px,50vh);
+    margin-block:4px; padding:5px; overflow:auto; color:var(--ink); background:var(--panel);
+    border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 28px #0004;
+  }
+  .task-choice-field option {
+    display:flex; align-items:center; min-height:34px; gap:8px; min-width:0;
+    padding:5px 8px; border-radius:6px; overflow-wrap:anywhere; cursor:pointer;
+    font-size:var(--text-support); --choice-tone:var(--accent);
+  }
+  .task-choice-field option::before {
+    content:""; flex:none; inline-size:9px; block-size:9px;
+    border-radius:35%; background:var(--choice-tone);
+  }
+  .task-choice-field option::checkmark { order:2; margin-inline-start:auto; color:var(--accent) }
+  .task-choice-field option:checked { font-weight:650; background:var(--wash); color:var(--ink) }
+  .task-choice-field option:is(:hover,:focus-visible) { background:var(--raised); color:var(--ink) }
+}
+@media (forced-colors:active) {
+  .task-choice-icon,.task-choice-field option::before { color:ButtonText; background:none }
+  .task-choice-field option::before { border:1px solid ButtonText }
+}
+
+
+/* Task action geometry; leave the choice fields and picker styling independent. */
+.shell :is(.tasks,.task-space .detail) { --task-action-size:34px; --task-check-size:19px; --task-check-gap:12px; --task-title-inset:calc(var(--task-check-size) + var(--task-check-gap)) }
+.shell :is(.tasks > .bar,.tasks > .tabs,.task-space .detail > .bar) > button,
+.shell .task-row > .item > :is(.edit,.pin),
+.shell .task-row > .row-actions > button {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-block-size:var(--task-action-size); min-inline-size:var(--task-action-size); line-height:1.25;
+}
+.shell .task-row > .item > :is(.edit,.pin),
+.shell .task-space .detail > .bar > button.edit { padding:0; border-radius:7px; flex:none }
+.shell .task-row > .item > :is(.edit,.pin):hover,
+.shell .task-space .detail > .bar > button.edit:hover { background:var(--wash) }
+.shell .task-space .detail > .bar > button.danger {
+  padding-inline:8px; border-radius:8px; border:1px solid var(--line);
+}
+.shell .task-space .detail > .bar > button.danger:hover { background:var(--wash) }
+.shell .task-row > .row-actions > button { padding-inline:6px; border-radius:7px }
+.shell .task-row > .row-actions > button:hover { background:var(--wash) }
+.shell .tasks > .bar { flex-wrap:wrap; gap:6px 10px }
+.shell .tasks > .bar > h2 { flex:1 1 7rem; overflow-wrap:anywhere }
+.shell .tasks > .bar > h2 > svg { flex:none }
+.shell .tasks > .bar > button { flex:none }
+.shell .task-row { padding:7px 6px }
+.shell .task-row > .item {
+  display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+  gap:4px; padding-block:2px;
+}
+.shell .task-row .task-row-title {
+  display:grid; grid-template-columns:var(--task-check-size) minmax(0,1fr); align-items:start;
+  gap:var(--task-check-gap); min-inline-size:0; padding-block:5px; line-height:1.4;
+}
+.shell .task-row .task-row-title > span {
+  grid-area:1/2; min-inline-size:0; overflow-wrap:anywhere; color:var(--ink);
+}
+.shell .task-row .task-row-check {
+  grid-area:1/1; appearance:none; display:block; margin:0; width:var(--task-check-size); height:var(--task-check-size);
+  border:1px solid color-mix(in srgb,var(--ink) 50%,var(--line)); border-radius:5px;
+  background:var(--bg); cursor:pointer;
+}
+.shell .task-row .task-row-title:hover .task-row-check { border-color:var(--accent) }
+.shell .task-row .task-row-check:checked { background:var(--accent); border-color:var(--accent) }
+.shell .task-row .task-row-check:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.shell .task-row .task-row-mark {
+  grid-area:1/1; place-self:start center; margin-block-start:4px;
+  color:var(--bg); pointer-events:none; visibility:hidden;
+}
+.shell .task-row .task-row-check:checked + .task-row-mark { visibility:visible }
+.shell .task-row .task-row-check:checked ~ span { text-decoration:line-through; color:var(--dim) }
+.shell .task-row > :is(.task-row-meta,.row-actions,.metadata,details) {
+  margin-inline-start:var(--task-title-inset,31px); min-inline-size:0; overflow-wrap:anywhere;
+}
+.shell .task-row-meta { display:flex; align-items:center; flex-wrap:wrap; gap:5px 8px; margin-block:2px 4px }
+.shell .task-row-meta > :is(.chip,.task-date-link,.task-date-label,.task-row-pill) {
+  display:inline-flex; align-items:center; gap:5px; min-block-size:25px; max-inline-size:100%;
+  border-radius:7px; padding:2px 7px; font-size:var(--text-meta); line-height:1.35;
+}
+.shell .task-row-meta > .chip { display:block; max-width:min(100%,24ch) }
+.shell .task-row-meta > :is(.task-date-link,.task-date-label,.task-row-pill) {
+  border:1px solid var(--line); color:var(--dim);
+}
+.shell .task-row-meta .task-date-link:is(:hover,:focus-visible) { color:var(--accent); border-color:var(--accent) }
+.shell .task-row-meta [data-priority=High] { color:var(--danger) }
+.shell .task-row-meta svg { flex:none }
+.shell .task-row > .metadata { padding-block:4px; row-gap:5px; margin-block-end:2px }
+@media(forced-colors:active) {
+  .shell .task-row .task-row-check { appearance:auto; accent-color:auto }
+  .shell .task-row .task-row-check + .task-row-mark { display:none }
+  .shell .task-row .task-row-check:focus-visible { outline-color:Highlight }
+}
+.shell .task-row > .metadata > small,
+.shell .task-space .detail :is(dt,dd) { min-inline-size:0; overflow-wrap:anywhere }
+.shell .task-space .detail dd { font-variant-numeric:tabular-nums }
+.task-due-field { min-inline-size:0 }
+.task-due-field > .field-feedback[data-visible=true] { margin-block-start:6px }
+.task-due-field input[aria-invalid=true] { border-color:var(--danger) }
+
+/* Distinguish a fresh list from a view that can be recovered by widening it. */
+.tasks .task-list-empty {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:9px 11px;
+  margin-block-start:10px; padding:14px; border:1px dashed var(--line);
+  border-radius:var(--round); background:var(--bg); text-align:start; min-inline-size:0;
+}
+.tasks .task-list-empty[data-compact=true] { padding:11px }
+.tasks .task-list-empty-icon {
+  display:block; width:34px; height:34px; padding:8px; border-radius:9px;
+  background:var(--wash); color:var(--accent);
+}
+.tasks .task-list-empty h3 {
+  margin:0; font-size:var(--text-control); font-weight:690; line-height:1.35; color:var(--ink);
+}
+.tasks .task-list-empty p { margin:3px 0 0; font-size:var(--text-support); line-height:1.45; color:var(--dim) }
+.tasks .task-list-empty > button {
+  grid-column:2; justify-self:start; display:inline-flex; align-items:center; gap:6px;
+  min-block-size:34px; max-inline-size:100%; text-align:start; padding:5px 9px;
+}
+.tasks .task-list-empty-recover {
+  color:var(--accent); border:1px solid var(--line); border-radius:8px; font-size:var(--text-support); font-weight:620;
+}
+.tasks .task-list-empty-recover:hover { background:var(--wash); border-color:var(--accent) }
+.tasks .task-list-empty > button svg { flex:none }
+@media(forced-colors:active) {
+  .tasks .task-list-empty-icon { border:1px solid ButtonText; color:ButtonText }
+}

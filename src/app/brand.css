@@ -1,0 +1,95 @@
+.logo-controls {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:14px;
+  border:1px solid var(--line); border-radius:12px; padding:8px;
+}
+.logo-preview {
+  position:relative; display:grid; place-items:center; min-height:132px; min-width:0; padding:28px 6px 10px;
+  border:1px solid var(--line); border-radius:9px;
+  background:radial-gradient(circle at 50% 45%,var(--wash),transparent 72%),
+    radial-gradient(circle,color-mix(in srgb,var(--dim) 19%,transparent) .6px,transparent 1px) center/12px 12px,var(--bg);
+}
+.logo-preview .brand { width:100%; justify-content:center; padding:0 }
+.logo-preview .brand[data-logo-preview=true] b { display:block; white-space:normal; overflow-wrap:anywhere }
+.logo-preview .brand[data-kind=classic]:not([data-display=Orbit]) .brand-mark { width:48px; height:48px }
+.logo-reset {
+  position:absolute; top:5px; right:5px; z-index:2; display:grid; place-items:center;
+  inline-size:28px; block-size:28px; color:var(--dim); border:1px solid var(--line); border-radius:7px; background:var(--panel);
+}
+.studio .logo-controls fieldset { display:grid; min-width:0; padding:0 2px; gap:5px; border:0 }
+.logo-controls legend { margin-block-end:5px; padding:0; color:var(--ink); font-weight:650 }
+.logo-objects { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,54px),1fr)); gap:5px }
+.studio .logo-object-choice {
+  position:relative; display:grid; justify-content:stretch; justify-items:center; align-content:start; gap:3px;
+  min-width:0; padding:4px 2px; text-align:center; line-height:1.15; overflow-wrap:anywhere;
+  font-size:10px; color:var(--dim); background:var(--bg); border:1px solid var(--line); border-radius:7px; cursor:pointer;
+}
+.studio .logo-object-choice:hover { background:var(--raised) }
+.studio .logo-object-choice:has(:checked) { border-color:var(--accent); color:var(--ink); background:var(--wash) }
+.logo-object-choice:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px }
+.logo-object-icon { display:grid; place-items:center; width:32px; height:32px; color:var(--accent) }
+.logo-object-icon > svg { display:block; width:100%; height:100% }
+.logo-legacy-note { color:var(--dim); line-height:1.35; overflow-wrap:anywhere }
+.studio .logo-fields label select { width:59%; padding:6px }
+.studio .logo-name input { width:59%; padding:6px }
+.logo-range { display:grid; grid-template-columns:1fr auto; padding:3px 0; align-items:start }
+.studio .logo-range label { display:contents }
+.logo-range input { grid-column:1/-1; grid-row:2; width:100%; margin:0; min-height:20px }
+.logo-range-value { display:flex; gap:5px; align-items:center; color:var(--dim); font-size:11px }
+.logo-range output { font-variant-numeric:tabular-nums }
+.logo-range button { padding-inline:3px; border-radius:3px; text-decoration:underline }
+.logo-colors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.studio .logo-colors label { display:grid; justify-content:stretch; gap:3px; font-size:11px; color:var(--dim) }
+.logo-colors input { inline-size:100%; block-size:28px; padding:2px; border:1px solid var(--line); border-radius:6px; cursor:pointer }
+
+.brand[data-display] { min-width:0; gap:8px; letter-spacing:-.025em; line-height:1.2 }
+.brand[data-font=Serif] { font-family:Georgia,serif }
+.brand[data-font=Mono] { font-family:Consolas,monospace; letter-spacing:0 }
+.brand[data-font=Rounded] { font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif }
+.brand[data-display] b { min-width:0; font-size:var(--logo-text-size,1em); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.brand[data-display=Stacked] { flex-direction:column; justify-content:center }
+.brand[data-display=Stacked] b { max-width:100%; font-size:var(--logo-text-size,.85em) }
+.brand[data-display="Mark only"] { justify-content:center }
+.brand-mark { flex:none; color:var(--accent); max-width:100% }
+[data-style=Ice] .brand-mark { color:#a3dbff }
+.light .brand-mark { color:color-mix(in srgb,var(--accent) 40%,white) }
+.saturn { transform:rotate(-32deg); transform-origin:center }
+.brand[data-kind=classic][data-display=Orbit] { position:relative; justify-content:center; height:96px; flex:none }
+.brand-orbit { position:absolute; width:96px; max-width:100%; font-weight:700; letter-spacing:.05em; pointer-events:none }
+.brand[data-display=Orbit] .brand-mark { width:40px; height:40px }
+.brand[data-kind=scene] { --logo-frame-size:var(--logo-mark-size); container-type:inline-size; flex-shrink:0 }
+.brand[data-kind=scene][data-display=Orbit] { justify-content:center }
+.brand[data-kind=scene][data-logo-preview=true] { --logo-frame-size:var(--logo-preview-size) }
+.brand-scene-wrap { position:relative; display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; flex:none; width:min(var(--logo-frame-size),100%); aspect-ratio:1 }
+.brand[data-display=Inline] .brand-scene-wrap { max-width:calc(100% - 28px) }
+.brand[data-display=Orbit] .brand-scene-wrap { width:min(calc(var(--logo-frame-size) + 40px),100%) }
+.brand[data-display=Orbit] .brand-scene-wrap { overflow:clip }
+.brand-scene-wrap .brand-orbit { inset:0; width:100%; height:100% }
+.brand-mark-frame { position:relative; min-width:0; min-height:0; width:100%; height:100%; border-radius:25%; isolation:isolate }
+.brand[data-display=Orbit] .brand-mark-frame { width:65%; height:65% }
+.brand-mark-frame[data-presentation="Glass tile"] {
+  box-shadow:inset 0 0 0 1px var(--line);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 12%,transparent),transparent),color-mix(in srgb,var(--panel) 50%,transparent);
+}
+.brand-mark-frame[data-presentation="Solid tile"] { box-shadow:inset 0 0 0 1px var(--line); background:var(--raised) }
+.brand-mark-frame > .logo-scene { position:absolute; inset:0 }
+@container(max-width:112px) {
+  .side-panel .brand[data-kind=classic][data-display=Orbit] { height:40px }
+  .side-panel .brand-orbit { display:none }
+  .side-panel .brand .brand-mark { width:28px; height:28px }
+  .side-panel .brand[data-kind=scene] .brand-scene-wrap { width:28px; max-width:100% }
+  .side-panel .brand[data-kind=scene] .brand-mark-frame { width:100%; height:100% }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .logo-object-choice,.brand-mark-frame { transition:background-color .2s,border-color .2s,box-shadow .2s }
+  .logo-object-icon { transition:scale .18s ease-out }
+  .logo-object-choice:is(:hover,:focus-within) .logo-object-icon { scale:1.08 }
+  .brand[data-kind=classic][data-motion=Spin] .saturn { animation:logo-turn 16s linear infinite }
+  .brand[data-kind=classic][data-motion="On hover"] :is(.saturn,.brand-orbit) { transition:rotate .4s }
+  .brand[data-kind=classic][data-motion="On hover"]:hover :is(.saturn,.brand-orbit) { rotate:64deg }
+  .brand[data-kind=classic][data-motion=Spin] .brand-orbit[data-rotating=true],
+  .brand[data-kind=scene]:is([data-behavior=Ambient],[data-behavior=Interactive]) .brand-orbit[data-rotating=true],
+  .brand[data-kind=scene][data-behavior="Hover only"]:has(.logo-scene[data-hover=true][data-moving=true]) .brand-orbit[data-rotating=true] {
+    animation:logo-turn var(--logo-orbit-duration) linear infinite var(--logo-orbit-direction);
+  }
+}
+@keyframes logo-turn { to { rotate:1turn } }

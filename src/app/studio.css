@@ -1,0 +1,143 @@
+.shell:has(.studio) { grid-template-columns:minmax(0,1fr) 316px }
+.shell:has(.studio) > aside { display:none }
+.shell .studio { position:sticky; top:0; height:100dvh; display:flex; flex-direction:column; overflow:hidden; background:var(--panel); color:var(--ink);
+  border-left:1px solid var(--line); box-shadow:-10px 0 40px #10101c14; z-index:8; scrollbar-width:thin; font-size:13px }
+.studio .bar { padding:16px 20px; border-bottom:1px solid var(--line); font-size:17px; letter-spacing:-.4px }
+.studio .bar svg:first-child { color:var(--accent) }
+.studio .bar button { margin-left:auto }
+.studio > fieldset { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; display:grid; align-content:start; grid-auto-rows:max-content; padding:16px 20px; gap:12px; min-width:0 }
+.studio :is(input,select,button) { min-width:0; max-width:100%; accent-color:var(--accent) }
+.studio :is(select,input:not([type])) { width:100%; background:var(--raised); color:var(--ink); border:1px solid var(--line); padding:8px 10px; border-radius:10px }
+.studio-row,.studio label,.samples,.colors { display:flex; align-items:center; gap:8px; justify-content:space-between }
+.studio-row button,.studio .bar button { flex:none; padding:7px; border-radius:8px; color:var(--accent) }
+.studio button:hover { background:var(--wash) }
+.studio button:disabled { opacity:.5 }
+.studio-rule { padding-top:14px; border-top:1px solid var(--line); font-weight:650; font-size:14px }
+.studio label select { width:54% }
+.mode button { text-transform:capitalize; min-width:60px }
+.mode button:first-of-type { margin-left:auto }
+.mode button[aria-pressed=true] { background:var(--wash); box-shadow:inset 0 0 0 1px var(--accent) }
+.studio .scenes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:8px 6px }
+.scenes span { height:30px; border-radius:7px; background:var(--bg); border:1px solid var(--line) }
+.scenes [aria-pressed=true] span { outline:2px solid var(--accent); outline-offset:2px }
+.studio .samples button,.studio .colors label { flex:1; min-width:0; text-align:center }
+.samples:not(.patterns,.scenes) span {height:36px}
+.samples span { display:grid; place-items:center; margin-bottom:4px; border-radius:11px; font-size:16px; font-weight:650; box-shadow:inset 0 1px 1px #ffffff70,0 5px 10px #0001 }
+.colors label { flex-direction:column; gap:3px }
+.colors input { width:100%; height:32px; cursor:pointer }
+.colors input::-webkit-color-swatch { border-radius:8px; border:1px solid var(--line) }
+.studio .slider { display:grid; grid-template-columns:84px 1fr 42px; font-size:12px }
+.slider input { width:100% }
+.slider span { font-variant-numeric:tabular-nums; text-align:right; color:var(--dim) }
+.studio footer { flex:none; padding:12px 20px; border-top:1px solid var(--line); background:var(--panel) }
+.studio footer button { display:flex; gap:7px; justify-content:center; align-items:center; width:100%; background:var(--accent); color:var(--bg); border-radius:12px; padding:11px; font-weight:650 }
+.studio footer button:hover { background:var(--accent); filter:brightness(1.08) }
+.studio [role=alert] { color:var(--danger); margin-bottom:8px }
+.studio :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.pick-tile { position:absolute; inset:0; z-index:5; cursor:crosshair; border-radius:var(--f-radius,var(--round)); width:100%; height:100% }
+.pick-tile:is(:hover,:focus-visible,[aria-pressed=true]) { outline:2px solid var(--accent); outline-offset:3px }
+.pick-tile:hover { background:radial-gradient(ellipse at 30% 0,var(--wash),transparent 78%) }
+[data-studio=true] .grip { visibility:hidden }
+.tile-body { height:100%; position:relative }
+.tile-photo { position:absolute; inset:0; background:center / cover; border-radius:var(--f-radius) }
+.patterns span { height:24px; border:1px solid var(--line); background:var(--accent); border-radius:6px }
+.patterns [aria-pressed=true] span { outline:2px solid var(--accent); outline-offset:2px }
+.patterns [data-pattern=Gradient] { background:linear-gradient(135deg,#ad98ff,#f7ced3) }
+.patterns [data-pattern=Mesh] { background:radial-gradient(ellipse at 80% 10%,#9ee5f9,transparent 70%),#906bec }
+.patterns [data-pattern=Photo] { background:radial-gradient(circle at 70% 26%,#fff 6%,transparent 7%),linear-gradient(30deg,#3c6357 34%,transparent 35%),linear-gradient(-28deg,#578575 44%,#c4e8ed 45%) }
+.shell .board .tile[data-custom=yes] > .tile-body > [data-slot=card],
+.shell .board .tile[data-custom=yes] > .tile-body > .placeholder > .progress {
+  --ink:var(--f-ink); --panel:var(--f-fill); --bg:var(--f-fill); --accent:var(--f-accent);
+  --round:var(--f-radius); --dim:color-mix(in srgb,var(--ink) 80%,var(--panel));
+  --wash:color-mix(in srgb,var(--accent) 11%,transparent); --line:color-mix(in srgb,var(--ink) 17%,transparent);
+  --track:color-mix(in srgb,var(--ink) 28%,var(--panel)); --dot:color-mix(in srgb,var(--ink) 16%,var(--panel));
+  --raised:color-mix(in srgb,var(--ink) 7%,var(--panel)); --warm:var(--accent); --cool:var(--ink);
+  color:var(--ink); background:var(--finish); border-radius:var(--round);
+  backdrop-filter:blur(var(--f-blur)); border:1px solid var(--line);
+  box-shadow:0 calc(var(--f-shadow) * .45) var(--f-shadow) #13142924,inset 0 1px #ffffff42;
+}
+.shell .tile[data-custom=yes] .timer .ml-auto { background:var(--accent); color:var(--panel) }
+.shell .tile[data-custom=yes] .focus-stats div { background:var(--raised); --ink:var(--f-ink) }
+.shell .tile[data-custom=yes] .focus-stats dd { color:var(--accent) }
+.shell .tile[data-custom=yes] .columns i { background:var(--accent) }
+@media(prefers-reduced-motion:no-preference) {
+  .studio { animation:reveal-studio .18s ease-out }
+  .samples span { transition:transform .15s ease }
+  .samples button:hover span { transform:translateY(-3px) }
+  .pick-tile[aria-pressed=true] { animation:trace .55s ease-out }
+}
+@keyframes reveal-studio { from { opacity:0; transform:translateX(14px) } }
+@keyframes trace { from { box-shadow:0 0 24px var(--accent) } to { box-shadow:0 0 0 transparent } }
+@media(min-width:701px){
+  .shell main[data-studio=true] { height:100dvh; overflow:auto; scrollbar-width:thin }
+}
+@media(max-width:1260px){
+  .shell [data-studio=true] .board .tile { grid-column:span 6!important }
+}
+@media(max-width:970px){
+  .shell [data-studio=true] .board .tile { grid-column:span 12!important }
+}
+@media(max-width:700px){
+  .shell:has(.studio) { display:block }
+  [data-studio=true] { height:52dvh; overflow:auto }
+  .shell .studio { height:48dvh; border-top:1px solid var(--line) }
+}
+.studio > fieldset { scroll-padding-block:56px 12px }
+
+
+/* Keep the browser's native control and keyboard behavior while styling the picker on Edge and Chrome. */
+.studio select {
+  min-height:36px; font-size:12px; font-weight:600; text-overflow:ellipsis;
+  background:var(--raised); color:var(--ink); border-color:var(--line); border-radius:9px;
+}
+.studio select:not(:disabled):hover { border-color:var(--accent); background:var(--panel) }
+.studio select:disabled { opacity:.55; cursor:not-allowed }
+@supports (appearance:base-select) {
+  .studio select,.studio select::picker(select) { appearance:base-select }
+  .studio select { display:flex; align-items:center; justify-content:space-between; gap:7px }
+  .studio select::picker-icon { margin-inline-start:auto; color:var(--dim) }
+  .studio select:open { border-color:var(--accent); background:var(--panel) }
+  .studio select:open::picker-icon { color:var(--accent) }
+  .studio select::picker(select) {
+    min-inline-size:anchor-size(width); max-inline-size:min(280px,calc(100vw - 24px)); max-block-size:min(288px,55vh);
+    margin-block:4px; padding:5px; overflow:auto; color:var(--ink); background:var(--panel);
+    border:1px solid var(--line); border-radius:11px; box-shadow:0 12px 26px #0005;
+  }
+  .studio select option {
+    display:flex; align-items:center; min-height:34px; min-width:0; gap:8px; padding:5px 8px;
+    border-radius:6px; overflow-wrap:anywhere; font-size:12px; cursor:pointer;
+  }
+  .studio select option::before {
+    content:""; flex:none; inline-size:8px; block-size:8px; border:1px solid var(--dim); border-radius:3px;
+  }
+  .studio select option::checkmark { order:2; margin-inline-start:auto; color:var(--accent) }
+  .studio select option:checked { color:var(--ink); font-weight:680; background:var(--wash) }
+  .studio select option:checked::before { background:var(--accent); border-color:var(--accent) }
+  .studio select option:is(:hover,:focus-visible) { color:var(--ink); background:var(--raised) }
+  .studio select option:disabled { color:var(--dim); cursor:not-allowed }
+}
+
+/* Keep validation next to the name, including inside the scrolling Studio pane. */
+.studio .studio-name-field { display:grid; align-content:start; gap:6px; min-width:0 }
+.studio .studio-name-field label { justify-content:space-between; flex-wrap:wrap; font-size:12px; font-weight:650; color:var(--ink) }
+.studio .studio-name-field label small { color:var(--dim); font-size:11px; font-weight:500 }
+.studio .studio-name-field input { scroll-margin-block:12px 52px }
+.studio .studio-name-field input[aria-invalid=true] { border-color:var(--danger) }
+.studio .studio-name-field input[aria-invalid=true]:focus-visible { outline-color:var(--danger) }
+.studio .studio-footer { display:grid; gap:8px }
+.studio .studio-name-field .field-feedback:empty,.studio .studio-action-feedback:empty { display:none }
+.studio .studio-name-field [role=alert],.studio .studio-footer [role=alert] { margin:0; color:var(--ink) }
+
+/* Theme-aware dialog in the top layer, centered within the app viewport. */
+.shell .studio-discard {
+  position:fixed; inset:0; margin:auto; inline-size:min(420px,calc(100vw - 32px));
+  max-block-size:calc(100dvh - 32px); overflow:auto; padding:20px;
+  border:1px solid var(--line); border-radius:var(--round,16px);
+  background:var(--panel); color:var(--ink); box-shadow:0 14px 45px #0005;
+}
+.studio-discard::backdrop { background:#0b13244d; backdrop-filter:blur(6px) }
+.studio-discard h2 { font-size:17px; font-weight:700; letter-spacing:normal; text-transform:none }
+.studio-discard p { margin-block:7px 16px; color:var(--dim) }
+.studio-discard-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px }
+.studio-discard-actions button { padding:8px 12px; border:1px solid var(--line); border-radius:9px; background:var(--raised); font-weight:650 }
+.studio-discard-actions .studio-discard-confirm { color:var(--danger); border-color:currentColor }

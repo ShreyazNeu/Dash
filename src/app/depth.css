@@ -1,0 +1,47 @@
+.shell {
+  --depth-tilt:.35deg;
+  --depth-light:5%;
+  --depth-shadow:8px;
+}
+.shell[data-intensity=Balanced] {
+  --depth-tilt:.65deg;
+  --depth-light:8%;
+  --depth-shadow:12px;
+}
+.shell[data-intensity=Expressive] {
+  --depth-tilt:1deg;
+  --depth-light:12%;
+  --depth-shadow:16px;
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .shell:not([data-intensity=Off]) .board:not(.resizing,.dragging) .tile::after {
+    content:"";
+    position:absolute;
+    inset:1px;
+    pointer-events:none;
+    border-radius:var(--f-radius,var(--round));
+    opacity:0;
+    transition:opacity .16s ease-out;
+    background:radial-gradient(ellipse at var(--light-x) var(--light-y),color-mix(in srgb,var(--accent) var(--depth-light),transparent),transparent 60%);
+    box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 14%,transparent),0 4px var(--depth-shadow) rgb(0 0 0 / .13);
+    transform:perspective(850px) rotateX(calc(var(--tilt-x)*var(--depth-tilt))) rotateY(calc(var(--tilt-y)*var(--depth-tilt)));
+  }
+  .shell:not([data-intensity=Off]) .board:not(.resizing,.dragging) .tile[data-lit=true]::after { opacity:1 }
+  .shell:not([data-intensity=Off]) .side-panel nav button svg {
+    transition:transform .18s cubic-bezier(.2,.75,.25,1);
+  }
+  .shell:not([data-intensity=Off]) .side-panel nav button:is(:hover,:focus-visible) svg {
+    scale:1;
+    transform:perspective(90px) rotateY(-10deg);
+  }
+}
+.shell[data-intensity=Off] *,
+.shell[data-intensity=Off] *::before,
+.shell[data-intensity=Off] *::after {
+  animation:none!important;
+  transition:none!important;
+}
+.shell[data-intensity=Off] :is(.side-panel nav button svg,.logo-object-icon) { scale:1 }
+.shell[data-intensity=Off] :is(.side-presets button,.toolbar .control):hover { translate:none }
+.shell[data-intensity=Off] .samples button:hover span { transform:none }
+.shell[data-intensity=Off] .brand[data-motion="On hover"]:hover :is(.saturn,.brand-orbit) { rotate:none }

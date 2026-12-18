@@ -1,0 +1,22 @@
+.board .skeleton-card {
+  padding:var(--pad);
+  height:260px;
+  border:1px solid var(--line);
+  border-radius:var(--round);
+  background:var(--panel);
+}
+.skeleton-card::before,.skeleton-card::after {
+  content:"";
+  display:block;
+  width:45%;
+  height:16px;
+  border-radius:8px;
+  background:var(--wash);
+}
+.skeleton-card::after { margin-top:24px; width:100%; height:60% }
+@media(prefers-reduced-motion:no-preference) {
+  .board .skeleton-card { animation:workspace-pulse .8s ease-in-out 2 alternate }
+  .board>.tile>.tile-body { animation:workspace-ready .16s cubic-bezier(.2,.75,.25,1) }
+}
+@keyframes workspace-pulse { to { opacity:.75 } }
+@keyframes workspace-ready { from { opacity:.86 } }

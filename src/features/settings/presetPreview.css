@@ -1,0 +1,179 @@
+.preset-preview {
+  --preview-canvas:#e3e4e7;
+  --preview-panel:#fff;
+  --preview-rail:#f0f2f5;
+  --preview-raised:#eceef1;
+  --preview-ink:#252630;
+  --preview-quiet:#a8adba;
+  --preview-accent:#0057a3;
+  --preview-border:#25263030;
+  --preview-gap:7px;
+  --preview-pad:9px;
+  --preview-radius:7px;
+  display:grid;
+  grid-template-columns:clamp(19px,12%,32px) minmax(0,1fr);
+  inline-size:100%;
+  block-size:clamp(110px,20vw,156px);
+  box-sizing:border-box;
+  overflow:hidden;
+  border:1px solid var(--preview-border);
+  border-radius:10px;
+  background:var(--preview-canvas);
+  color:var(--preview-ink);
+  text-align:start;
+  isolation:isolate;
+}
+.preset-preview[data-preset=slate] {
+  --preview-canvas:#10131a;
+  --preview-panel:#272c35;
+  --preview-rail:#191d26;
+  --preview-raised:#383e49;
+  --preview-ink:#e7f2ff;
+  --preview-quiet:#7c899b;
+  --preview-accent:#82c6ff;
+  --preview-border:#e7f2ff30;
+  --preview-gap:4px;
+  --preview-pad:6px;
+  --preview-radius:3px;
+  background-image:
+    linear-gradient(#82c6ff0d 1px,transparent 1px),
+    linear-gradient(90deg,#82c6ff0d 1px,transparent 1px);
+  background-size:12px 12px;
+}
+.preset-preview[data-preset=dusk] {
+  --preview-canvas:#2b1922;
+  --preview-panel:#432d34;
+  --preview-rail:#39242d;
+  --preview-raised:#533943;
+  --preview-ink:#fff8f1;
+  --preview-quiet:#be969a;
+  --preview-accent:#ffd1ac;
+  --preview-border:#ffede237;
+  --preview-gap:6px;
+  --preview-pad:8px;
+  --preview-radius:9px;
+  background-image:radial-gradient(ellipse at 90% 100%,#774455 0%,transparent 70%);
+}
+.preset-preview i { display:block; font-style:normal }
+.preset-preview__rail {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding-block:7px;
+  min-inline-size:0;
+  background:var(--preview-rail);
+  border-inline-end:1px solid var(--preview-border);
+}
+.preset-preview__brand,.preset-preview__rail-bottom {
+  display:grid;
+  place-items:center;
+  inline-size:13px;
+  block-size:13px;
+  border-radius:4px;
+}
+.preset-preview__brand { background:var(--preview-accent) }
+.preset-preview__brand i {
+  inline-size:6px;
+  block-size:6px;
+  border:1px solid var(--preview-rail);
+  border-radius:2px;
+  rotate:20deg;
+}
+.preset-preview__nav { display:grid; gap:6px; margin-block-end:auto; padding-block-start:3px }
+.preset-preview__nav i,.preset-preview__rail-bottom i {
+  inline-size:7px;
+  block-size:7px;
+  border:1px solid var(--preview-quiet);
+  border-radius:2px;
+}
+.preset-preview__nav i:first-child { border-color:var(--preview-accent); background:var(--preview-accent) }
+.preset-preview__rail-bottom i { border-radius:50% }
+.preset-preview__workspace {
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  min-inline-size:0;
+  min-block-size:0;
+  gap:var(--preview-gap);
+  padding:var(--preview-pad);
+}
+.preset-preview__toolbar { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.preset-preview__search,.preset-preview__cta {
+  display:flex;
+  align-items:center;
+  block-size:13px;
+  box-sizing:border-box;
+  border-radius:var(--preview-radius);
+}
+.preset-preview__search { inline-size:37%; min-inline-size:17px; background:var(--preview-panel); border:1px solid var(--preview-border) }
+.preset-preview__search i { margin-inline-start:4px; inline-size:4px; block-size:4px; border-radius:50%; border:1px solid var(--preview-quiet) }
+.preset-preview__cta { inline-size:22%; min-inline-size:17px; justify-content:center; background:var(--preview-accent) }
+.preset-preview__cta i,.preset-preview__heading i,.preset-preview__card > i {
+  block-size:3px;
+  border-radius:6px;
+}
+.preset-preview__cta i { inline-size:44%; background:var(--preview-canvas) }
+.preset-preview__heading { display:grid; gap:4px }
+.preset-preview__heading i:first-child { inline-size:44%; block-size:6px; background:var(--preview-ink) }
+.preset-preview__heading i:last-child { inline-size:28%; background:var(--preview-quiet) }
+.preset-preview__cards { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:var(--preview-gap); min-block-size:0 }
+.preset-preview__card {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  justify-items:start;
+  min-inline-size:0;
+  min-block-size:0;
+  padding:5px;
+  gap:2px;
+  background:var(--preview-panel);
+  border:1px solid var(--preview-border);
+  border-radius:var(--preview-radius);
+}
+.preset-preview__card > i { inline-size:54%; background:var(--preview-quiet) }
+.preset-preview__card svg { inline-size:100%; block-size:100%; min-block-size:0; color:var(--preview-accent) }
+.preset-preview__series { fill:currentColor }
+.preset-preview__grid { stroke:var(--preview-quiet); stroke-opacity:.55; stroke-dasharray:2 4 }
+.preset-preview__line,.preset-preview__dial-track,.preset-preview__dial-value { fill:none; stroke-linecap:round }
+.preset-preview__line { stroke:currentColor; stroke-width:2.5 }
+.preset-preview__dial-track,.preset-preview__dial-value { stroke-width:3.5 }
+.preset-preview__dial-track { stroke:var(--preview-raised) }
+.preset-preview__dial-value { stroke:currentColor }
+.preset-preview__summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--preview-gap) }
+.preset-preview__summary i { block-size:12px; border:1px solid var(--preview-border); border-radius:var(--preview-radius); background:var(--preview-panel) }
+.preset-preview__summary i::before { content:""; display:block; inline-size:40%; block-size:2px; border-radius:2px; margin:4px; background:var(--preview-quiet) }
+@media (prefers-reduced-motion:no-preference) {
+  .shell:not([data-intensity=Off]) :is([aria-pressed=true],[aria-checked=true]) .preset-preview:not([data-preview-motion=Off]) .preset-preview__series {
+    animation:preset-preview-emphasis 170ms ease-out both;
+  }
+}
+@keyframes preset-preview-emphasis {
+  from { opacity:.64; translate:0 2px }
+  to { opacity:1; translate:0 }
+}
+@media (forced-colors:active) {
+  .preset-preview { --preview-canvas:Canvas; --preview-panel:Canvas; --preview-rail:Canvas; --preview-raised:GrayText; --preview-ink:CanvasText; --preview-quiet:CanvasText; --preview-accent:Highlight; --preview-border:ButtonText }
+}
+
+/* Swatches use the actual default colors of each preset. */
+.preset-preview[data-preset=paper] {
+  --preview-canvas:#f0ede5; --preview-panel:#fffcf6; --preview-rail:#ebe4d7;
+  --preview-raised:#e4dac7; --preview-ink:#263141; --preview-accent:#155e91;
+}
+.preset-preview[data-preset=slate] {
+  --preview-canvas:#100f1e; --preview-panel:#1f2037; --preview-rail:#15162c;
+  --preview-raised:#2d2d48; --preview-ink:#f0efff; --preview-accent:#c0a6ff;
+}
+.preset-preview[data-preset=slate] .preset-preview__dial { color:#5ae4ee }
+.preset-preview[data-preset=dusk] {
+  --preview-canvas:#21111d; --preview-panel:#3b2136; --preview-rail:#32172b;
+  --preview-raised:#512e45; --preview-accent:#ffcd76; --preview-radius:12px;
+}
+.preset-preview[data-preset=dusk] .preset-preview__dial { color:#ee9cbd }
+@media (forced-colors:active) {
+  .preset-preview:is([data-preset=paper],[data-preset=slate],[data-preset=dusk]) {
+    --preview-canvas:Canvas; --preview-panel:Canvas; --preview-rail:Canvas;
+    --preview-raised:GrayText; --preview-ink:CanvasText; --preview-accent:Highlight;
+  }
+  .preset-preview[data-preset] .preset-preview__dial { color:Highlight }
+}
